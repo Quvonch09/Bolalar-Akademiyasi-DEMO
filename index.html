@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sfera Academy - Boshqaruv Paneli</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span class="logo-text">Bolalar <span>Akademiyasi</span></span>
+            </div>
+            
+            <nav class="sidebar-nav" id="main-nav">
+                <!-- Navigation items dynamically populated by JS based on role -->
+            </nav>
+
+            <div class="user-profile">
+                <div class="avatar" id="sidebar-avatar">--</div>
+                <div class="user-info">
+                    <span class="username" id="sidebar-name">User Name</span>
+                    <span class="user-role" id="sidebar-role">Role</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="role-switcher">
+                        <select id="role-select" onchange="window.switchRole(this.value)">
+                            <option value="student">O'quvchi</option>
+                            <option value="teacher">O'qituvchi</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+
+                    <div class="coin-display" id="header-coins">
+                        <i data-lucide="coins"></i>
+                        <span id="user-coins">0</span>
+                    </div>
+                    
+                    <div class="theme-toggle" id="theme-toggle">
+                        <i data-lucide="moon"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div id="view-container" class="view-container">
+                <!-- Generic View Template - Content will be injected by app.js based on role and view type -->
+                <section id="main-view" class="view active">
+                    <div id="view-content" class="view-content">
+                        <!-- Dynamic Content Injected Here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
